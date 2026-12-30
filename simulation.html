@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation | I/O Management and Data Transfer - Virtual Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/simulation.css">
+</head>
+<body class="vlabs-page">
+  <header class="vlabs-header">
+    <nav class="vlabs-navbar" aria-label="Main header navigation">
+      <div class="vlabs-header-left">
+        <button class="navbar-toggler" id="sidebarToggleBtn" type="button" aria-label="Toggle Navigation Menu">
+          <span class="navbar-toggler-icon"><span></span></span>
+        </button>
+        <a href="https://vlab.co.in" class="navbar-brand" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs Logo" class="vlabs-logo">
+        </a>
+      </div>
+      <div class="vlabs-header-right">
+        <div class="svc-rating-display" id="headerStarsDisplay"></div>
+        <button type="button" class="v-button" id="rateMeBtn">Rate Me</button>
+        <button type="button" class="v-button" id="reportBugBtn">Report a Bug</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="nav-drawer-backdrop" id="popupMenu">
+    <div class="nav-drawer-dialog">
+      <div class="nav-drawer-header">
+        <img src="./assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs Logo" class="vlabs-logo">
+        <button type="button" class="modal-close-btn" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+      </div>
+      <div class="nav-drawer-body nav-menu">
+        <a href="index.html">Aim</a>
+        <a href="theory.html">Theory</a>
+        <a href="pretest.html">Pretest</a>
+        <a href="procedure.html">Procedure</a>
+        <a href="simulation.html" class="current-item">Simulation</a>
+        <a href="posttest.html">Posttest</a>
+        <a href="references.html">References</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="vlabs-page-main">
+    <div class="breadcrumbs">
+      <a href="http://vlab.co.in/broad-area-computer-science-and-engineering" target="_blank" rel="noopener noreferrer">Computer Science and Engineering</a>
+      <span class="crumb-sep">&rsaquo;</span>
+      <a href="index.html" class="underline-crumb">Operating Systems Virtual Laboratory</a>
+      <span class="crumb-sep">&rsaquo;</span>
+      <a href="index.html">Experiments</a>
+    </div>
+
+    <div class="vlabs-body-row">
+      <aside class="sidebar" aria-label="Experiment Navigation">
+        <nav class="nav-menu">
+          <a href="index.html">Aim</a>
+          <a href="theory.html">Theory</a>
+          <a href="pretest.html">Pretest</a>
+          <a href="procedure.html">Procedure</a>
+          <a href="simulation.html" class="current-item">Simulation</a>
+          <a href="posttest.html">Posttest</a>
+          <a href="references.html">References</a>
+          <a href="contributors.html">Contributors</a>
+          <a href="feedback.html">Feedback</a>
+        </nav>
+      </aside>
+
+      <section class="vlabs-page-content markdown-body">
+        <div class="exp-title-header">
+          <h1>I/O Management and Data Transfer &mdash; Interactive Simulator</h1>
+        </div>
+
+        <!-- 1. Configuration Panel -->
+        <div class="sim-panel">
+          <div class="sim-panel-title">
+            <span>1. System &amp; Timing Configuration (Identical Across All Mechanisms)</span>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn active" data-preset="disk">Preset: Medium Disk / SD</button>
+            <button type="button" class="preset-btn" data-preset="sensor">Preset: Slow Sensor / UART</button>
+            <button type="button" class="preset-btn" data-preset="nvme">Preset: Fast NVMe / NIC</button>
+            <button type="button" class="preset-btn" data-preset="highint">Preset: High Interrupt Overhead</button>
+          </div>
+          <div class="param-grid">
+            <div class="param-item">
+              <label for="paramTransferKB">Transfer Size <span class="param-val" id="valTransferKB">64 KB</span></label>
+              <input type="range" id="paramTransferKB" min="4" max="512" step="4" value="64">
+            </div>
+            <div class="param-item">
+              <label for="paramChunkB">Chunk / Block Size</label>
+              <select id="paramChunkB" class="vl-select">
+                <option value="512">512 Bytes</option>
+                <option value="1024">1024 Bytes (1 KB)</option>
+                <option value="2048">2048 Bytes (2 KB)</option>
+                <option value="4096" selected>4096 Bytes (4 KB)</option>
+              </select>
+            </div>
+            <div class="param-item">
+              <label for="paramDeviceMBs">Device Speed <span class="param-val" id="valDeviceMBs">10 MB/s</span></label>
+              <input type="range" id="paramDeviceMBs" min="1" max="100" step="1" value="10">
+            </div>
+            <div class="param-item">
+              <label for="paramBusMBs">System Bus Bandwidth <span class="param-val" id="valBusMBs">100 MB/s</span></label>
+              <input type="range" id="paramBusMBs" min="20" max="400" step="10" value="100">
+            </div>
+            <div class="param-item">
+              <label for="paramPollUs">Polling Interval <span class="param-val" id="valPollUs">150 &mu;s</span></label>
+              <input type="range" id="paramPollUs" min="20" max="1000" step="10" value="150">
+            </div>
+            <div class="param-item">
+              <label for="paramIntUs">Interrupt Overhead <span class="param-val" id="valIntUs">50 &mu;s</span></label>
+              <input type="range" id="paramIntUs" min="10" max="300" step="5" value="50">
+            </div>
+            <div class="param-item">
+              <label for="paramDmaUs">DMA Setup Overhead <span class="param-val" id="valDmaUs">25 &mu;s</span></label>
+              <input type="range" id="paramDmaUs" min="5" max="100" step="5" value="25">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Mode & Animation Controls -->
+        <div class="sim-panel">
+          <div class="sim-panel-title">
+            <span>2. Animated System Architecture &amp; Transfer Trace</span>
+          </div>
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab-btn active" data-mode="polling">Polling (Programmed I/O)</button>
+            <button type="button" class="mode-tab-btn" data-mode="interrupt">Interrupt-Driven I/O</button>
+            <button type="button" class="mode-tab-btn" data-mode="dma">DMA (Direct Memory Access)</button>
+            <button type="button" class="mode-tab-btn" data-mode="compare">Compare All 3 Timelines</button>
+          </div>
+
+          <div class="playback-bar">
+            <button type="button" id="btnPlay" class="vl-btn vl-btn-primary">Play</button>
+            <button type="button" id="btnPause" class="vl-btn vl-btn-secondary">Pause</button>
+            <button type="button" id="btnStep" class="vl-btn vl-btn-secondary">Step</button>
+            <button type="button" id="btnReset" class="vl-btn vl-btn-secondary">Reset</button>
+            <label style="font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+              Speed:
+              <select id="simSpeedSelect" class="vl-select" style="width:auto;padding:4px 8px;">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="2">2x</option>
+                <option value="4">4x</option>
+              </select>
+            </label>
+            <span class="sim-clock-badge" id="simClockBadge">t = 0.000 / 0.000 ms</span>
+          </div>
+
+          <div class="event-status-banner" id="eventStatusBanner">
+            Click Play or Step to animate CPU involvement, device readiness, and DMA transfers.
+          </div>
+
+          <!-- Animated SVG Architecture -->
+          <div class="arch-svg-wrap">
+            <svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" aria-label="Simplified Computer System Architecture">
+              <!-- System Bus -->
+              <rect x="40" y="122" width="700" height="26" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <text x="390" y="139" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e293b" id="svgBusState">BUS MASTER: FREE</text>
+
+              <!-- Vertical Bus Drops -->
+              <line x1="120" y1="88" x2="120" y2="122" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="300" y1="88" x2="300" y2="122" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="480" y1="148" x2="480" y2="178" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="650" y1="88" x2="650" y2="122" stroke="#64748b" stroke-width="2.5"/>
+
+              <!-- Animated Data Packet -->
+              <circle id="svgBusPacket" cx="560" cy="135" r="7" fill="#0ea5e9" style="opacity:0;"/>
+
+              <!-- CPU -->
+              <rect id="svgCpuBox" x="35" y="16" width="170" height="72" rx="8" fill="#ffffff" stroke="#2c99ce" stroke-width="2.5"/>
+              <text x="120" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f3d68">CPU</text>
+              <text id="svgCpuState" x="120" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e293b">IDLE</text>
+
+              <!-- Main Memory -->
+              <rect x="215" y="16" width="170" height="72" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+              <text x="300" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1e293b">Main Memory (RAM)</text>
+              <rect x="235" y="46" width="130" height="12" rx="4" fill="#e2e8f0"/>
+              <rect id="svgMemBar" x="235" y="46" width="0" height="12" rx="4" fill="#10b981"/>
+              <text id="svgMemProgress" x="300" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#334155">0%</text>
+
+              <!-- Device Controller + I/O Device -->
+              <rect x="555" y="16" width="190" height="72" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+              <text x="650" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1e293b">Device Controller &amp; I/O</text>
+              <text id="svgDevState" x="650" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#9a3412">STATUS: IDLE</text>
+
+              <!-- DMA Controller -->
+              <rect id="svgDmaBox" x="380" y="178" width="200" height="70" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+              <text x="480" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#065f46">DMA Controller (DMAC)</text>
+              <text id="svgDmaState" x="480" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#334155">IDLE</text>
+            </svg>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Transfer Time</div>
+              <div class="kpi-value" id="kpiTransferTime">0.000 ms</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">CPU Busy Time</div>
+              <div class="kpi-value" id="kpiCpuBusy">0.000 ms</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">CPU Free Time</div>
+              <div class="kpi-value" id="kpiCpuFree">0.000 ms</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Throughput</div>
+              <div class="kpi-value" id="kpiThroughput">0.000 MB/s</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Interrupts / Polls</div>
+              <div class="kpi-value" id="kpiEvents">0 / 0</div>
+            </div>
+          </div>
+
+          <!-- CPU & Bus Timelines -->
+          <h3 class="sub-heading">CPU &amp; System Bus Timelines</h3>
+          <div class="timeline-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#cbd5e1;"></span>CPU Free (User Task)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#6366f1;"></span>Init / DMA Setup</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Polling Wait</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#ef4444;"></span>ISR Overhead</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0ea5e9;"></span>CPU Data Copy</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>DMA Data Transfer</span>
+          </div>
+          <div id="timelinesContainer"></div>
+        </div>
+
+        <!-- 3. Side-by-Side Comparison -->
+        <div class="sim-panel">
+          <div class="sim-panel-title">
+            <span>3. Side-by-Side Comparison (Identical Timing Assumptions)</span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="btnExportCsv" class="vl-btn vl-btn-secondary" style="padding:5px 12px;font-size:13px;">Export CSV</button>
+              <button type="button" id="btnExportJson" class="vl-btn vl-btn-secondary" style="padding:5px 12px;font-size:13px;">Export JSON</button>
+            </div>
+          </div>
+          <div class="vl-table-wrap">
+            <table class="vl-table text-left-cells">
+              <thead>
+                <tr>
+                  <th>Mechanism</th>
+                  <th>Transfer Time</th>
+                  <th>CPU Busy Time</th>
+                  <th>CPU Free Time</th>
+                  <th>CPU Utilization</th>
+                  <th>Throughput</th>
+                  <th>Interrupts</th>
+                  <th>Polls</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+          <div class="compare-charts-grid" id="compareChartsGrid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="vlabs-footer">
+    <div class="vlabs-footer-cols">
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Community Links</span>
+        <a href="https://www.sakshat.ac.in/" target="_blank" rel="noopener noreferrer">Sakshat Portal</a>
+        <a href="http://outreach.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">Outreach Portal</a>
+        <a href="https://vlab.co.in/faq" target="_blank" rel="noopener noreferrer">FAQ: Virtual Labs</a>
+      </div>
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Contact Us</span>
+        <span>Phone: General Information: 011-26582050</span>
+        <span>Email: support@vlabs.ac.in</span>
+      </div>
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Follow Us</span>
+        <div class="social-links">
+          <a style="background:#55acee;" href="https://twitter.com/TheVirtualLabs" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.38 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.3 3.9A12.15 12.15 0 0 1 3 4.8a4.28 4.28 0 0 0 1.32 5.71 4.24 4.24 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.59 8.59 0 0 1 2 19.54 12.12 12.12 0 0 0 8.56 21.5c7.88 0 12.2-6.53 12.2-12.2l-.01-.56A8.72 8.72 0 0 0 22.46 6z"/></svg>
+          </a>
+          <a style="background:#3b5998;" href="https://www.facebook.com/Virtual-Labs-IIT-Delhi-301510159983871/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z"/></svg>
+          </a>
+          <a style="background:#e52d27;" href="https://www.youtube.com/watch?v=asxRaOgk6a0" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45A2.75 2.75 0 0 0 2.42 7.2 28.9 28.9 0 0 0 2 12a28.9 28.9 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94A28.9 28.9 0 0 0 22 12a28.9 28.9 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+          </a>
+          <a style="background:#2867B2;" href="https://in.linkedin.com/in/virtual-labs-008ba9136" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.44 13.02c0-3.04-1.62-4.46-3.78-4.46a3.27 3.27 0 0 0-2.97 1.63V8.5H10.3c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.9a2.08 2.08 0 0 1 1.95-1.39c1.38 0 1.93 1.05 1.93 2.59v5.84h3.38l-.02-6.48Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="vlabs-footer-bottom">
+      <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer">AGPL 3.0</a>
+      &nbsp;&amp;&nbsp;
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons (CC BY-NC-SA 4.0)</a>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script src="./js/simulation.js"></script>
+</body>
+</html>

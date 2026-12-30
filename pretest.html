@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pretest | I/O Management and Data Transfer - Virtual Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="vlabs-page">
+  <header class="vlabs-header">
+    <nav class="vlabs-navbar" aria-label="Main header navigation">
+      <div class="vlabs-header-left">
+        <button class="navbar-toggler" id="sidebarToggleBtn" type="button" aria-label="Toggle Navigation Menu">
+          <span class="navbar-toggler-icon"><span></span></span>
+        </button>
+        <a href="https://vlab.co.in" class="navbar-brand" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs Logo" class="vlabs-logo">
+        </a>
+      </div>
+      <div class="vlabs-header-right">
+        <div class="svc-rating-display" id="headerStarsDisplay"></div>
+        <button type="button" class="v-button" id="rateMeBtn">Rate Me</button>
+        <button type="button" class="v-button" id="reportBugBtn">Report a Bug</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="nav-drawer-backdrop" id="popupMenu">
+    <div class="nav-drawer-dialog">
+      <div class="nav-drawer-header">
+        <img src="./assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs Logo" class="vlabs-logo">
+        <button type="button" class="modal-close-btn" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+      </div>
+      <div class="nav-drawer-body nav-menu">
+        <a href="index.html">Aim</a>
+        <a href="theory.html">Theory</a>
+        <a href="pretest.html" class="current-item">Pretest</a>
+        <a href="procedure.html">Procedure</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="posttest.html">Posttest</a>
+        <a href="references.html">References</a>
+        <a href="contributors.html">Contributors</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="vlabs-page-main">
+    <div class="breadcrumbs">
+      <a href="http://vlab.co.in/broad-area-computer-science-and-engineering" target="_blank" rel="noopener noreferrer">Computer Science and Engineering</a>
+      <span class="crumb-sep">&rsaquo;</span>
+      <a href="index.html" class="underline-crumb">Operating Systems Virtual Laboratory</a>
+      <span class="crumb-sep">&rsaquo;</span>
+      <a href="index.html">Experiments</a>
+    </div>
+
+    <div class="vlabs-body-row">
+      <aside class="sidebar" aria-label="Experiment Navigation">
+        <nav class="nav-menu">
+          <a href="index.html">Aim</a>
+          <a href="theory.html">Theory</a>
+          <a href="pretest.html" class="current-item">Pretest</a>
+          <a href="procedure.html">Procedure</a>
+          <a href="simulation.html">Simulation</a>
+          <a href="posttest.html">Posttest</a>
+          <a href="references.html">References</a>
+          <a href="contributors.html">Contributors</a>
+          <a href="feedback.html">Feedback</a>
+        </nav>
+      </aside>
+
+      <section class="vlabs-page-content markdown-body">
+        <div class="exp-title-header">
+          <h1>I/O Management and Data Transfer</h1>
+        </div>
+
+        <h2 class="section-heading">Pretest</h2>
+        <p>Test your foundational understanding of I/O hardware, polling, interrupts, and DMA before running the simulation.</p>
+
+        <div id="pretestContainer" class="quiz-container"></div>
+        <div style="display:flex; gap:12px; margin-top:14px; flex-wrap:wrap;">
+          <button type="button" id="submitPretest" class="vl-btn vl-btn-primary">Submit Pretest</button>
+          <button type="button" id="resetPretest" class="vl-btn vl-btn-secondary">Reset</button>
+        </div>
+        <div id="pretestScoreBanner" class="quiz-score-banner" style="display:none; margin-top:16px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="vlabs-footer">
+    <div class="vlabs-footer-cols">
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Community Links</span>
+        <a href="https://www.sakshat.ac.in/" target="_blank" rel="noopener noreferrer">Sakshat Portal</a>
+        <a href="http://outreach.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">Outreach Portal</a>
+        <a href="https://vlab.co.in/faq" target="_blank" rel="noopener noreferrer">FAQ: Virtual Labs</a>
+      </div>
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Contact Us</span>
+        <span>Phone: General Information: 011-26582050</span>
+        <span>Email: support@vlabs.ac.in</span>
+      </div>
+      <div class="vlabs-footer-col">
+        <span class="vlabs-footer-sect-name">Follow Us</span>
+        <div class="social-links">
+          <a style="background:#55acee;" href="https://twitter.com/TheVirtualLabs" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.38 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.3 3.9A12.15 12.15 0 0 1 3 4.8a4.28 4.28 0 0 0 1.32 5.71 4.24 4.24 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.59 8.59 0 0 1 2 19.54 12.12 12.12 0 0 0 8.56 21.5c7.88 0 12.2-6.53 12.2-12.2l-.01-.56A8.72 8.72 0 0 0 22.46 6z"/></svg>
+          </a>
+          <a style="background:#3b5998;" href="https://www.facebook.com/Virtual-Labs-IIT-Delhi-301510159983871/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z"/></svg>
+          </a>
+          <a style="background:#e52d27;" href="https://www.youtube.com/watch?v=asxRaOgk6a0" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45A2.75 2.75 0 0 0 2.42 7.2 28.9 28.9 0 0 0 2 12a28.9 28.9 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94A28.9 28.9 0 0 0 22 12a28.9 28.9 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+          </a>
+          <a style="background:#2867B2;" href="https://in.linkedin.com/in/virtual-labs-008ba9136" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.44 13.02c0-3.04-1.62-4.46-3.78-4.46a3.27 3.27 0 0 0-2.97 1.63V8.5H10.3c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.9a2.08 2.08 0 0 1 1.95-1.39c1.38 0 1.93 1.05 1.93 2.59v5.84h3.38l-.02-6.48Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="vlabs-footer-bottom">
+      <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer">AGPL 3.0</a>
+      &nbsp;&amp;&nbsp;
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons (CC BY-NC-SA 4.0)</a>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          q: "Which hardware register in a Device Controller does the CPU inspect during Polling to check if data is available?",
+          opts: ["Program Counter (PC)", "Status Register", "Memory Address Register (MAR)", "Instruction Register (IR)"],
+          ans: 1,
+          exp: "In Polling (Programmed I/O), the CPU repeatedly reads the Device Controller's Status Register to check the READY/BUSY bit."
+        },
+        {
+          q: "What is the primary disadvantage of Polling (Programmed I/O) for slow or medium-speed I/O devices?",
+          opts: ["It requires a DMA controller", "It wastes CPU cycles in busy-waiting", "It cannot transfer data to RAM", "It raises too many interrupts"],
+          ans: 1,
+          exp: "The CPU remains tied up in a busy-wait loop checking the status bit instead of executing other user processes."
+        },
+        {
+          q: "In Interrupt-Driven I/O, when does the Device Controller assert an Interrupt Request (IRQ)?",
+          opts: ["Before the CPU issues any I/O command", "Only after the entire file is in RAM", "When the device is ready to transfer the next data chunk", "Every clock cycle"],
+          ans: 2,
+          exp: "The controller raises an IRQ once the device finishes preparing a chunk and is ready for the CPU to transfer it."
+        },
+        {
+          q: "Which component acts as the bus master during the data transfer phase of Direct Memory Access (DMA)?",
+          opts: ["ALU", "DMA Controller (DMAC)", "Translation Lookaside Buffer (TLB)", "Cache Controller"],
+          ans: 1,
+          exp: "The DMA Controller requests bus ownership (BREQ/BGNT) and drives addresses and data directly between the device controller and memory."
+        },
+        {
+          q: "How many interrupts does the CPU typically handle for a single contiguous block transfer using DMA?",
+          opts: ["Zero interrupts", "One interrupt per byte", "One interrupt per chunk", "One completion interrupt at the end of the entire transfer"],
+          ans: 3,
+          exp: "The DMA Controller interrupts the CPU only once when the entire block transfer completes (or on error)."
+        }
+      ];
+
+      const container = document.getElementById('pretestContainer');
+      function render() {
+        container.innerHTML = QUESTIONS.map((item, idx) => `
+          <div class="quiz-question-card" data-q="${idx}">
+            <div class="quiz-question-text">${idx + 1}. ${item.q}</div>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oi) => `
+                <label class="quiz-option-label">
+                  <input type="radio" name="pre_q${idx}" value="${oi}">
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="quiz-feedback" id="pre_fb_${idx}" style="display:none;"></div>
+          </div>
+        `).join('');
+      }
+      render();
+
+      document.getElementById('submitPretest').addEventListener('click', () => {
+        let score = 0;
+        QUESTIONS.forEach((item, idx) => {
+          const card = container.querySelector(`[data-q="${idx}"]`);
+          const selected = card.querySelector(`input[name="pre_q${idx}"]:checked`);
+          const labels = card.querySelectorAll('.quiz-option-label');
+          labels.forEach((l, li) => {
+            l.classList.remove('correct-opt', 'wrong-opt');
+            if (li === item.ans) l.classList.add('correct-opt');
+          });
+          const fb = document.getElementById(`pre_fb_${idx}`);
+          fb.style.display = 'block';
+          if (selected && Number(selected.value) === item.ans) {
+            score++;
+            fb.className = 'quiz-feedback ok';
+            fb.textContent = 'Correct! ' + item.exp;
+          } else {
+            if (selected) labels[Number(selected.value)].classList.add('wrong-opt');
+            fb.className = 'quiz-feedback err';
+            fb.textContent = 'Incorrect. ' + item.exp;
+          }
+        });
+        const banner = document.getElementById('pretestScoreBanner');
+        banner.style.display = 'block';
+        banner.textContent = `Pretest Score: ${score} / ${QUESTIONS.length} (${Math.round((score / QUESTIONS.length) * 100)}%)`;
+      });
+
+      document.getElementById('resetPretest').addEventListener('click', () => {
+        render();
+        document.getElementById('pretestScoreBanner').style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>

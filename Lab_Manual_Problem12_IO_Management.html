@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Manual | Problem 12: I/O Management and Data Transfer</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Inter, Arial, sans-serif;
+      color: #1e293b;
+      max-width: 880px;
+      margin: 28px auto;
+      padding: 0 24px 48px;
+      line-height: 1.65;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f6fa;
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      background: #2c99ce;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .btn-sec { background: #475569; }
+    h1 { color: #0f3d68; border-bottom: 2px solid #2c99ce; padding-bottom: 8px; margin-bottom: 6px; }
+    h2 { color: #1d3557; margin-top: 26px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; font-size: 14px; }
+    th { background: #f1f5f9; color: #0f172a; }
+    .meta-box { background: #f8fafc; border: 1px solid #dbe4ee; border-radius: 6px; padding: 12px 16px; margin-bottom: 18px; font-size: 14.5px; }
+    .formula { background: #f6fafd; border-left: 4px solid #2c99ce; padding: 10px 14px; font-family: Consolas, monospace; font-size: 13.5px; margin: 10px 0; }
+    @media print {
+      .toolbar { display: none; }
+      body { margin: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Operating Systems Virtual Laboratory</strong> &mdash; Student Lab Manual</span>
+    <div style="display:flex; gap:8px;">
+      <a href="../index.html" class="btn btn-sec">&larr; Back to Lab</a>
+      <button type="button" class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <h1>Experiment 12: I/O Management and Data Transfer</h1>
+  <div class="meta-box">
+    <strong>Subject Matter Expert:</strong> Dr. V. Prem Prakash (vpremprakash@dei.ac.in), Dayalbagh Educational Institute<br>
+    <strong>Developers:</strong> Gaurav Satsangi (ID: 2301373) &amp; Gagan Singh (ID: 2301372), Dayalbagh Educational Institute<br>
+    <strong>Lab Domain:</strong> Computer Science and Engineering &rsaquo; Operating Systems Virtual Laboratory
+  </div>
+
+  <h2>1. Aim</h2>
+  <p>
+    To model, animate, and compare <strong>Polling (Programmed I/O)</strong>, <strong>Interrupt-Driven I/O</strong>, and <strong>Direct Memory Access (DMA)</strong> in a simplified computer system (CPU, Main Memory, Device Controller, DMA Controller, and System Bus) under identical timing assumptions, and to measure CPU &amp; Bus timelines, total transfer time, CPU busy time, and throughput.
+  </p>
+
+  <h2>2. Apparatus / Software Requirements</h2>
+  <ul>
+    <li>Web browser (Chrome, Edge, Firefox, or Safari) running the Virtual Lab Simulation.</li>
+    <li>Configurable parameters: Transfer Size, Chunk Size, Device Speed, System Bus Bandwidth, Polling Interval, Interrupt Overhead, and DMA Setup Overhead.</li>
+  </ul>
+
+  <h2>3. Theory &amp; Timing Model</h2>
+  <p>
+    For a data transfer of total size <strong>S</strong> divided into <strong>N = ceil(S / B<sub>chunk</sub>)</strong> chunks, with device speed <strong>R<sub>dev</sub></strong> and bus bandwidth <strong>R<sub>bus</sub></strong>:
+  </p>
+  <div class="formula">
+    T_dev = B_chunk / R_dev &nbsp;&nbsp;&nbsp; (device preparation time per chunk)<br>
+    T_bus = B_chunk / R_bus &nbsp;&nbsp;&nbsp; (bus transfer time per chunk)<br><br>
+    1. Polling (Programmed I/O):<br>
+       T_total = T_init + N * (ceil(T_dev / T_poll) * T_poll + T_bus)<br>
+       T_CPU   = T_total &nbsp;(100% CPU busy-waiting)<br><br>
+    2. Interrupt-Driven I/O:<br>
+       T_total = T_init + N * (T_dev + T_int + T_bus)<br>
+       T_CPU   = T_init + N * (T_int + T_bus)<br><br>
+    3. Direct Memory Access (DMA):<br>
+       T_total = T_dma_setup + N * (T_dev + T_bus) + T_int<br>
+       T_CPU   = T_dma_setup + T_int &nbsp;(independent of N)<br><br>
+    Throughput = S / T_total, &nbsp;&nbsp; CPU Utilization (%) = (T_CPU / T_total) * 100
+  </div>
+
+  <h2>4. Step-by-Step Procedure</h2>
+  <ol>
+    <li>Open the Virtual Lab (<code>index.html</code>), read the Aim and Theory, and complete the Pretest.</li>
+    <li>Navigate to <strong>Simulation</strong> (<code>simulation.html</code>) and load the <em>Medium Disk / SD</em> preset.</li>
+    <li>Run <strong>Polling</strong>, <strong>Interrupt-Driven I/O</strong>, and <strong>DMA</strong> one by one using Play/Step and observe the animated CPU, Bus, Memory, Device Controller, and DMA Controller states.</li>
+    <li>Switch to <strong>Compare All 3 Timelines</strong> to inspect CPU and Bus timelines under identical timing assumptions.</li>
+    <li>Record the metrics in the observation table below for at least three different parameter sets (e.g., varying Polling Interval and Interrupt Overhead).</li>
+    <li>Complete the Posttest and Feedback pages.</li>
+  </ol>
+
+  <h2>5. Observation Table</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Test Case</th>
+        <th>Mechanism</th>
+        <th>Transfer Time (ms)</th>
+        <th>CPU Busy Time (ms)</th>
+        <th>CPU Util (%)</th>
+        <th>Throughput (MB/s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="3">Preset 1: Medium Disk<br>(64 KB, 10 MB/s)</td><td>Polling</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Interrupt-Driven</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>DMA</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td rowspan="3">Preset 2: High Int Overhead<br>(64 KB, 1 KB chunk, 120 &mu;s int)</td><td>Polling</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Interrupt-Driven</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>DMA</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Result &amp; Conclusion</h2>
+  <p>
+    Compare how CPU busy time and throughput vary across the three mechanisms. Note that Polling ties up 100% of the CPU, Interrupt-Driven I/O frees the CPU during device preparation but scales poorly when interrupt frequency is high, and DMA achieves minimal constant CPU overhead while maximizing effective throughput for bulk transfers.
+  </p>
+
+  <h2>7. Viva Voce Questions</h2>
+  <ol>
+    <li>Why does Polling waste CPU cycles when the device is slow compared to the CPU?</li>
+    <li>In Interrupt-Driven I/O, what happens if the interrupt overhead exceeds the polling wait time?</li>
+    <li>What registers must the CPU initialize in the DMA Controller before starting a DMA transfer?</li>
+    <li>How does the DMA Controller acquire ownership of the System Bus?</li>
+    <li>Why does DMA generate only one interrupt per block transfer instead of one per byte or chunk?</li>
+  </ol>
+</body>
+</html>
