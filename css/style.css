@@ -1,0 +1,1026 @@
+/* ==========================================================================
+   Experiment 7: Virtual Memory & Page Replacement - Virtual Labs Content Styles
+   Matches DEI Virtual Labs typography, callout boxes, tables, quizzes & theory
+   ========================================================================== */
+
+:root {
+  --c-ref-bg: #dbeafe;
+  --c-ref-bd: #288ec8;
+  --c-ref-tx: #16324f;
+
+  --c-hit-bg: #ebf7ed;
+  --c-hit-bd: #1e8743;
+  --c-hit-tx: #155724;
+
+  --c-fault-bg: #fdeeee;
+  --c-fault-bd: #c92a2a;
+  --c-fault-tx: #721c24;
+
+  --c-in-bg: #fff4eb;
+  --c-in-bd: #F47721;
+  --c-in-tx: #9a3412;
+
+  --c-meta-bg: #f3e8ff;
+  --c-meta-bd: #7c3aed;
+  --c-meta-tx: #4c1d95;
+
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-subtle: #eef3f7;
+  --border-color: #d5dfe8;
+  --border-soft: #e2e8f0;
+  --brand-primary: #2c99ce;
+  --brand-soft: #f0f7fc;
+  --accent-orange: #F47721;
+  --text-primary: #222222;
+  --text-secondary: #334155;
+  --text-muted: #555555;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.markdown-body {
+  color: #1e293b;
+  font-family: var(--font-family-sans);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.markdown-body strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.markdown-body p {
+  margin: 0 0 18px 0;
+  text-align: left;
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.markdown-body h2.section-heading {
+  font-size: var(--font-h2);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  color: var(--vl-heading-blue);
+  border-bottom: 1px solid #e5ecf2;
+  padding-bottom: 6px;
+  margin: 34px 0 16px 0;
+}
+
+.markdown-body h2.section-heading:first-of-type {
+  margin-top: 6px;
+}
+
+.markdown-body h2.blue-section-heading {
+  font-size: var(--font-h2);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  color: var(--vl-heading-blue);
+  margin: 26px 0 14px 0;
+  padding: 0;
+}
+
+.markdown-body h3.sub-heading {
+  font-size: var(--font-h3);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  color: #1d3557;
+  margin: 22px 0 10px 0;
+  padding: 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 10px 0 20px 0;
+  padding-left: 26px;
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.markdown-body li {
+  margin-bottom: 10px;
+}
+
+code.vl-code,
+.markdown-body code {
+  background-color: #f1f6fa;
+  color: #0f3d68;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-family-mono);
+  font-size: 14.5px;
+  border: 1px solid #d4e2ee;
+  font-weight: 600;
+}
+
+.equation-box {
+  background-color: #f6fafd;
+  border: 1px solid #d0e2f2;
+  border-left: 4px solid var(--vl-primary-blue);
+  padding: 16px 20px;
+  margin: 16px 0 20px 0;
+  font-family: var(--font-family-sans);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.85;
+  color: #0f2942;
+  border-radius: 0 6px 6px 0;
+  overflow-x: auto;
+}
+
+.katex { font-size: 1.04em; position: relative; }
+.katex-display { margin: 0.55em 0 !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0; position: relative; }
+.worked-step-list { list-style: none; padding-left: 0 !important; margin: 10px 0 0 0 !important; }
+.worked-step-list li {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.note-box {
+  background-color: #fffaf3;
+  border: 1px solid #f5cfa0;
+  border-left: 4px solid var(--vl-active-orange);
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: var(--line-height-body);
+}
+
+.info-box {
+  background-color: #f4f9fc;
+  border: 1px solid #cce2f0;
+  border-left: 4px solid var(--vl-primary-blue);
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: var(--line-height-body);
+}
+
+/* Grids & Mini Cards for Theory */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 20px 0;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 20px 0;
+}
+
+.mini-card {
+  background-color: #ffffff;
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.mini-card h4 {
+  margin: 0 0 8px 0;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #153e63;
+}
+
+.mini-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.68;
+  color: #1e293b;
+}
+
+.mini-example {
+  margin-top: 12px;
+  padding: 9px 12px;
+  background: #f4f8fc;
+  border: 1px solid #d4e3f0;
+  border-left: 3px solid var(--vl-primary-blue);
+  border-radius: 5px;
+  font-family: var(--font-family-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #153e63;
+}
+
+/* Virtual Memory Address Pipeline Diagram */
+.vm-pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px;
+  background-color: #f8fafc;
+  border: 1px solid #d5dfe8;
+  border-radius: 6px;
+  margin: 16px 0 22px 0;
+}
+
+.vm-node {
+  min-width: 132px;
+  flex: 1;
+  background: #ffffff;
+  border: 1.5px solid var(--vl-primary-blue);
+  border-radius: 6px;
+  padding: 10px 10px;
+  text-align: center;
+}
+
+.vm-node strong {
+  display: block;
+  font-size: 14.5px;
+  color: #1d3557;
+}
+
+.vm-node span {
+  display: block;
+  font-size: 13px;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.vm-arrow {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--vl-active-orange);
+  flex-shrink: 0;
+}
+
+/* Animated 12-Step Page Fault Flowchart */
+.flowchart-box {
+  background-color: #f8fafc;
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0 22px 0;
+}
+
+.flowchart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dce4ec;
+}
+
+.flowchart-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fc-step {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 11px;
+  font-size: 14px;
+  line-height: 1.45;
+  transition: all 0.25s ease;
+  opacity: 0.78;
+}
+
+.fc-step .fc-num {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #1e293b;
+  text-align: center;
+  line-height: 22px;
+  font-weight: 700;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.fc-step.active {
+  opacity: 1;
+  border-color: var(--vl-btn-blue);
+  background: #eaf4fb;
+  color: #16324f;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.fc-step.active.is-hit {
+  border-color: var(--c-hit-bd);
+  background: var(--c-hit-bg);
+  color: var(--c-hit-tx);
+}
+
+.fc-step.active.is-fault {
+  border-color: var(--c-fault-bd);
+  background: var(--c-fault-bg);
+  color: var(--c-fault-tx);
+}
+
+.explanation-box {
+  background: #f0f7fc;
+  border: 1px solid #c2ddf0;
+  border-left: 4px solid var(--vl-btn-blue);
+  border-radius: 6px;
+  padding: 11px 14px;
+  font-size: 15.5px;
+  color: #1e293b;
+}
+
+/* Algorithm Deep-Dive Tabs on Theory Page */
+.algo-pill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 14px 0;
+}
+
+.algo-pill-btn {
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1d3557;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.algo-pill-btn.active {
+  background: var(--vl-primary-blue);
+  border-color: var(--vl-primary-blue);
+  color: #ffffff;
+}
+
+.algo-detail-card {
+  background: #fafcfe;
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+/* Tables */
+.vl-table-wrap,
+.trace-table-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px 0;
+}
+
+table.vl-table,
+table.trace-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family-sans);
+  font-size: 15.5px;
+  background-color: #ffffff;
+}
+
+table.vl-table th,
+table.vl-table td,
+table.trace-table th,
+table.trace-table td {
+  border: 1px solid #d9dfe5;
+  padding: 10px 14px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+table.vl-table th,
+table.trace-table th {
+  background-color: #f3f7fb;
+  color: #1d3557;
+  font-weight: 700;
+}
+
+table.vl-table.text-left-cells td:nth-child(1),
+table.vl-table.text-left-cells th:nth-child(1) {
+  text-align: left;
+}
+
+table.vl-table a {
+  color: var(--vl-primary-blue);
+  text-decoration: none;
+}
+
+table.vl-table a:hover {
+  text-decoration: underline;
+}
+
+/* Theory Diagrams */
+.theory-diagram-card {
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 18px 18px 14px 18px;
+  margin: 18px 0 24px 0;
+  background-color: #ffffff;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.theory-diagram-card svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.theory-diagram-caption {
+  font-size: var(--font-small);
+  color: #334155;
+  margin-top: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.theory-diagram-explain {
+  font-size: 15.5px;
+  color: #475569;
+  margin-top: 6px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* Worked Example Box */
+.worked-example-box {
+  border: 1px solid #d0dde8;
+  border-radius: 8px;
+  padding: 18px 20px;
+  background-color: #fafcfe;
+  margin: 16px 0 22px 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.mono-block {
+  font-family: var(--font-family-mono);
+  background: #ffffff;
+  border: 1px solid #e1e7ed;
+  padding: 14px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.68;
+  color: #1e293b;
+}
+
+/* ---------- Quiz (Pretest & Posttest) ---------- */
+.quiz-container {
+  max-width: 840px;
+  margin-top: 12px;
+}
+
+.quiz-question-card {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.quiz-question-text {
+  font-weight: 700;
+  font-size: var(--font-quiz-q);
+  line-height: 1.5;
+  color: #111111;
+  margin-bottom: 12px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 4px;
+}
+
+.quiz-option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-quiz-opt);
+  line-height: 1.5;
+  color: #222222;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease;
+}
+
+.quiz-option-label:hover {
+  background-color: #f4f8fb;
+}
+
+.quiz-option-label input[type="radio"] {
+  margin-top: 5px;
+  accent-color: var(--vl-primary-blue);
+  cursor: pointer;
+}
+
+.quiz-option-label.correct-opt {
+  background-color: #ebf7ed;
+  border: 1px solid #9bd3a4;
+  color: #155724;
+  font-weight: 600;
+}
+
+.quiz-option-label.wrong-opt {
+  background-color: #fdeeee;
+  border: 1px solid #f1aeb5;
+  color: #721c24;
+}
+
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  font-family: var(--font-family-sans);
+  display: none;
+}
+
+.quiz-feedback.show {
+  display: block;
+}
+
+.quiz-feedback.is-correct {
+  background-color: #ebf7ed;
+  border-left: 4px solid #28a745;
+  color: #155724;
+}
+
+.quiz-feedback.is-wrong {
+  background-color: #fdeeee;
+  border-left: 4px solid #dc3545;
+  color: #721c24;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.quiz-score-banner {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 6px;
+  background-color: #f0f7fc;
+  border: 1px solid #b8d8ee;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1c4d6e;
+  display: none;
+}
+
+.quiz-score-banner.show {
+  display: block;
+}
+
+/* ---------- Standard Buttons ---------- */
+.vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  font-family: var(--font-family-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.vl-btn-sm {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.vl-btn-primary {
+  background-color: var(--vl-primary-blue);
+  color: #ffffff;
+}
+
+.vl-btn-primary:hover {
+  background-color: #3376a3;
+}
+
+.vl-btn-orange {
+  background-color: var(--vl-active-orange);
+  color: #ffffff;
+}
+
+.vl-btn-orange:hover {
+  background-color: #dc6412;
+}
+
+.vl-btn-outline {
+  background-color: #ffffff;
+  color: var(--vl-primary-blue);
+  border-color: var(--vl-primary-blue);
+}
+
+.vl-btn-outline:hover {
+  background-color: #eef6fb;
+}
+
+.vl-btn-secondary {
+  background-color: #f1f3f5;
+  color: #222222;
+  border-color: #cbd5e1;
+}
+
+.vl-btn-secondary:hover {
+  background-color: #e2e8f0;
+}
+
+.vl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Forms (Feedback & Modals) ---------- */
+.vl-form-group {
+  margin-bottom: 16px;
+}
+
+.vl-form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 6px;
+  font-family: var(--font-family-sans);
+  color: #222222;
+}
+
+.vl-input,
+.vl-select,
+.vl-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: var(--font-family-sans);
+  font-size: 16px;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+.vl-input:focus,
+.vl-select:focus,
+.vl-textarea:focus {
+  outline: none;
+  border-color: var(--vl-primary-blue);
+  box-shadow: 0 0 0 2px rgba(67, 141, 189, 0.2);
+}
+
+.feedback-layout {
+  max-width: 720px;
+}
+
+.feedback-stars {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.feedback-star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  font-size: 26px;
+  color: #cccccc;
+  line-height: 1;
+}
+
+.feedback-star-btn.active {
+  color: #f5b301;
+}
+
+.local-storage-badge {
+  display: inline-block;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: var(--font-small);
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-family: var(--font-family-sans);
+}
+
+/* ---------- Procedure Steps List ---------- */
+.procedure-step-item {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--vl-primary-blue);
+  background-color: #fafcfe;
+  border-radius: 0 6px 6px 0;
+  font-size: var(--font-procedure);
+  line-height: var(--line-height-body);
+}
+
+.procedure-step-item strong {
+  color: #1c4d6e;
+}
+
+/* ---------- References ---------- */
+.reference-list li {
+  margin-bottom: 12px;
+  font-size: var(--font-body);
+  line-height: var(--line-height-body);
+}
+
+.reference-list a {
+  color: var(--vl-primary-blue);
+  text-decoration: underline;
+}
+
+/* ---------- Status Pills & Badges ---------- */
+.badge-pass {
+  display: inline-block;
+  background-color: #1e8743;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.badge-fail {
+  display: inline-block;
+  background-color: #c92a2a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+/* ---------- Responsive Rules ---------- */
+@media (max-width: 960px) {
+  .card-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flowchart-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .card-grid-2,
+  .card-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .flowchart-steps {
+    grid-template-columns: 1fr;
+  }
+  .markdown-body h2.section-heading,
+  .markdown-body h2.blue-section-heading {
+    font-size: 22px;
+  }
+  .markdown-body h3.sub-heading {
+    font-size: 19px;
+  }
+  .markdown-body p,
+  .markdown-body ul,
+  .markdown-body ol,
+  .procedure-step-item {
+    font-size: 16px;
+  }
+  table.vl-table {
+    font-size: 14px;
+  }
+  table.vl-table th,
+  table.vl-table td {
+    padding: 7px 9px;
+  }
+}
+
+/* ---------- Academic Theory Callouts, Derivations & Viva Q&A ---------- */
+.def-callout {
+  background-color: #f4f9fd;
+  border: 1px solid #c7e0f4;
+  border-left: 5px solid var(--vl-primary-blue);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 14px 0 20px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #16324f;
+}
+
+.def-callout .def-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #ffffff;
+  background-color: var(--vl-primary-blue);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.formula-box {
+  background-color: #f8fbfe;
+  border: 1px solid #d0e1ef;
+  border-left: 4px solid #1d3557;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 16px 0 20px 0;
+}
+
+.formula-box .formula-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1d3557;
+  margin-bottom: 8px;
+}
+
+.formula-math {
+  font-family: var(--font-family-sans);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #d8e4ef;
+  border-radius: 6px;
+  padding: 14px 18px;
+  line-height: 1.85;
+  overflow-x: auto;
+}
+
+.algo-section-block {
+  background-color: #ffffff;
+  border: 1px solid #cfdbe6;
+  border-top: 4px solid var(--vl-primary-blue);
+  border-radius: 8px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.algo-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2eaf1;
+}
+
+.algo-section-header h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #153e63;
+}
+
+.intuition-box {
+  background-color: #f4f9fd;
+  border: 1px solid #cce2f2;
+  border-left: 4px solid #2c99ce;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 12px 0 16px 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #0f2942;
+}
+
+.formula-legend {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.worked-num-box {
+  background-color: #fcfdfe;
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0 22px 0;
+}
+
+.worked-num-box h4 {
+  margin: 0 0 10px 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #1d3557;
+}
+
+.step-badge-list {
+  list-style: none;
+  padding-left: 0 !important;
+  margin: 14px 0 20px 0 !important;
+}
+
+.step-badge-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  background-color: #fafcfe;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.step-badge-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--vl-primary-blue);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.algo-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.viva-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 24px 0;
+}
+
+details.viva-item {
+  border: 1px solid #d5dfe8;
+  border-radius: 6px;
+  background-color: #fafcfe;
+  padding: 11px 16px;
+}
+
+details.viva-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1d3557;
+  line-height: 1.5;
+}
+
+details.viva-item[open] summary {
+  color: var(--vl-heading-blue);
+  margin-bottom: 8px;
+}
+
+details.viva-item p {
+  margin: 0;
+  font-size: 15.5px;
+  color: #222222;
+  line-height: 1.62;
+}
+
+@media (max-width: 767px) {
+  .algo-subgrid {
+    grid-template-columns: 1fr;
+  }
+  .formula-math {
+    font-size: 13.5px;
+    padding: 8px 10px;
+  }
+}
